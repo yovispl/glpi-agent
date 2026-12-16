@@ -53,10 +53,14 @@ jobs:
         echo 'C:\Strawberry\c\bin'         >> $GITHUB_PATH
       shell: bash
 
-    - name: Install build modules
-      run: |
-        cpan -T Module::Install
-        cpanm --notest https://github.com/g-bougard/Perl-Dist-Strawberry.git
+    # Osobne kroki: cpan i cpanm to pliki .bat, a w cmd pierwszy z nich
+    # konczylby skrypt i drugi nigdy by sie nie uruchomil.
+    - name: Install Module::Install
+      run: cpan -T Module::Install
+      shell: cmd
+
+    - name: Install Perl::Dist::Strawberry
+      run: cpanm --notest https://github.com/g-bougard/Perl-Dist-Strawberry.git
       shell: cmd
 
     - name: Prepare Makefile
