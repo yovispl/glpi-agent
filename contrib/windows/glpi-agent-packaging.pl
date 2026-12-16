@@ -11,7 +11,7 @@ use Data::UUID;
 
 use constant {
     PACKAGE_REVISION    => "1", #BEWARE: always start with 1
-    PROVIDED_BY         => "Teclib Edition",
+    PROVIDED_BY         => "Yovis, based on GLPI Agent by Teclib",
 };
 
 use lib abs_path(File::Spec->rel2abs('../packaging', __FILE__));
@@ -113,8 +113,8 @@ sub build_app {
 
     $app->parse_options(
         -job            => "glpi-agent packaging",
-        -image_dir      => $skip_build ? "build/windows/image"   : "C:\\Strawberry-perl-for-$provider-Agent",
-        -working_dir    => $skip_build ? "build/windows/working" : "C:\\Strawberry-perl-for-$provider-Agent_build",
+        -image_dir      => $skip_build ? "build/windows/image"   : "C:\\Strawberry-perl-for-GLPI-Agent",
+        -working_dir    => $skip_build ? "build/windows/working" : "C:\\Strawberry-perl-for-GLPI-Agent_build",
         -wixbin_dir     => $skip_build ? "build/windows/wixbin"  : $wixbin_dir,
         -notest_modules,
         -nointeractive,
@@ -695,7 +695,7 @@ sub _validate_wxs {
     # Software\GLPI-Agent\Installer\Version is only defined for scripts and so
     # can't be set on command line
     my %config = (
-        'Software\GLPI-Agent\Installer' => [ "Version" ],
+        "Software\\".$self->global->{_provider}."-Agent\\Installer" => [ "Version" ],
     );
 
     foreach my $node ($root->getElementsByTagName("RegistrySearch")) {

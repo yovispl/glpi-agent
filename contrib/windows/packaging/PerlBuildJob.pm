@@ -368,10 +368,10 @@ sub build_job {
             plugin => 'Perl::Dist::GLPI::Agent::Step::OutputMSI',
             exclude  => [],
             #BEWARE: msi_upgrade_code is a fixed value for all same arch releases (for ever)
-            msi_upgrade_code    => $arch eq 'x64' ? '0DEF72A8-E5EE-4116-97DC-753718E19CD5' : '7F25A9A4-BCAE-4C15-822D-EAFBD752CFEC',
-            app_publisher       => "Teclib'",
-            url_about           => 'https://glpi-project.org/',
-            url_help            => 'https://glpi-project.org/discussions/',
+            msi_upgrade_code    => 'A98A1893-9E84-4E80-A022-5890D3CF8645', # Yopi Agent x64 - NIGDY nie zmieniaj
+            app_publisher       => "Yovis",
+            url_about           => 'https://yovis.pl/',
+            url_help            => 'https://yovis.pl/',
             msi_root_dir        => 'GLPI-Agent',
             msi_main_icon       => 'contrib/windows/packaging/glpi-agent.ico',
             msi_license_rtf     => 'contrib/windows/packaging/gpl-2.0.rtf',

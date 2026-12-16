@@ -4,8 +4,10 @@ use strict;
 use warnings;
 
 our $VERSION = "1.22";
-our $PROVIDER = "GLPI";
-our $COMMENTS = [];
+our $PROVIDER = "Yopi";
+our $COMMENTS = [
+    "Based on GLPI Agent 1.22 (https://github.com/glpi-project/glpi-agent)"
+];
 
 1;
 

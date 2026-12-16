@@ -8,7 +8,7 @@ use Cwd qw(abs_path);
 use File::Spec::Functions qw(catfile);
 
 use constant {
-    PROVIDED_BY         => "Teclib Edition",
+    PROVIDED_BY         => "Yovis, based on GLPI Agent by Teclib",
 };
 
 use lib 'lib';
@@ -45,9 +45,9 @@ sub toolchain_builder {
     # We use same working_dir to share cached download folder in GH Actions
     $app->parse_options(
         -image_dir      => $params{cadll} ?
-            "C:\\Strawberry-perl-for-$provider-Agent_build\\build"
-            : "C:\\Strawberry-perl-for-$provider-Agent",
-        -working_dir    => "C:\\Strawberry-perl-for-$provider-Agent_build",
+            "C:\\Strawberry-perl-for-GLPI-Agent_build\\build"
+            : "C:\\Strawberry-perl-for-GLPI-Agent",
+        -working_dir    => "C:\\Strawberry-perl-for-GLPI-Agent_build",
         -nointeractive,
         -norestorepoints,
     );

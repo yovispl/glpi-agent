@@ -31,7 +31,7 @@ BLOCK "StringFileInfo"
     BEGIN
         BLOCK "040904E4"
         BEGIN
-            VALUE "CompanyName",        "teclib-edition.com\0"
+            VALUE "CompanyName",        "yovis.pl\0"
             VALUE "FileDescription",    "Perl interpreter for GLPI Agent\0"
             VALUE "FileVersion",        RCVERSION_STR
             VALUE "InternalName",       "glpi-agent.exe\0"

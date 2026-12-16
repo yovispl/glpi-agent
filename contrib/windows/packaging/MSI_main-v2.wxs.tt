@@ -323,7 +323,7 @@
     <SetProperty Id="CMDLINE_OAUTH_CLIENT_ID" Before="AppSearch" Value="[OAUTH_CLIENT_ID]" />
     <SetProperty Id="OAUTH_CLIENT_ID"         After="AppSearch"  Value="[CMDLINE_OAUTH_CLIENT_ID]"><![CDATA[CMDLINE_OAUTH_CLIENT_ID<>"" OR CMDLINE_CONFIG="reset"]]></SetProperty>
 
-    <Property Id="OAUTH_CLIENT_SECRET" Secure="yes">
+    <Property Id="OAUTH_CLIENT_SECRET" Secure="yes" Hidden="yes">
       <RegistrySearch Id="OAuthClientSecret" Root="HKLM" Key="[%agent_regpath%]" Name="oauth-client-secret" Type="raw"/>
     </Property>
     <SetProperty Id="CMDLINE_OAUTH_CLIENT_SECRET" Before="AppSearch" Value="[OAUTH_CLIENT_SECRET]" />
@@ -416,6 +416,8 @@
     <SetProperty Id="LAZY"                    Action="LAZY_Default"                     After="LaunchConditions"  Value="1"><![CDATA[NOT LAZY OR LAZY<>"0"]]></SetProperty>
     <SetProperty Id="LISTEN"                  Action="LISTEN_Default"                   After="LaunchConditions"  Value="0"><![CDATA[NOT LISTEN OR LISTEN<>"1"]]></SetProperty>
     <SetProperty Id="NO_SSL_CHECK"            Action="NO_SSL_CHECK_Default"             After="LaunchConditions"  Value="0"><![CDATA[NOT NO_SSL_CHECK OR NO_SSL_CHECK<>"1"]]></SetProperty>
+    <!-- Yopi: domyslny serwer GLPI, gdy nie podano SERVER ani LOCAL i nie ma go w rejestrze -->
+    <SetProperty Id="SERVER"                  Action="SERVER_Default"                   After="LaunchConditions"  Value="https://yopi.yovis.pl/front/inventory.php"><![CDATA[NOT SERVER AND NOT LOCAL]]></SetProperty>
     <SetProperty Id="CONF_RELOAD_INTERVAL"    Action="CONF_RELOAD_INTERVAL_Default"     After="LaunchConditions"  Value="0"><![CDATA[NOT CONF_RELOAD_INTERVAL]]></SetProperty>
     <SetProperty Id="BACKEND_COLLECT_TIMEOUT" Action="BACKEND_COLLECT_TIMEOUT_Default"  After="LaunchConditions"  Value="180"><![CDATA[NOT BACKEND_COLLECT_TIMEOUT]]></SetProperty>
     <SetProperty Id="FULL_INVENTORY_POSTPONE" Action="FULL_INVENTORY_POSTPONE_Default"  After="LaunchConditions"  Value="14"><![CDATA[NOT FULL_INVENTORY_POSTPONE]]></SetProperty>
@@ -486,6 +488,11 @@
     <Binary Id="Bmp_MainBanner"  SourceFile="$(var.FileBannerBmp)" />
 
     <MajorUpgrade AllowDowngrades="yes" Schedule="afterInstallInitialize" />
+
+    <!-- Yopi: przy instalacji odinstaluj oficjalnego GLPI Agenta x64, jesli jest -->
+    <Upgrade Id="0DEF72A8-E5EE-4116-97DC-753718E19CD5">
+      <UpgradeVersion Minimum="0.0.0" IncludeMinimum="yes" OnlyDetect="no" Property="OFFICIAL_GLPI_AGENT_FOUND" />
+    </Upgrade>
 
     <CustomAction Id="CA_GetARPInstallLoc" Property="INSTALLDIR"         Value="[UPGRADEDIR]" Execute="immediate" />
     <CustomAction Id="CA_SetARPInstallLoc" Property="ARPINSTALLLOCATION" Value="[INSTALLDIR]" Execute="immediate" />
